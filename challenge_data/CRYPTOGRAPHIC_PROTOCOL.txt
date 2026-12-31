@@ -1,0 +1,98 @@
+# COOKIES CTF 2027
+# THE LAST PIXEL
+## CRYPTOGRAPHIC INVESTIGATION PROTOCOL
+
+**CASE:** NX-PLANT-07/IR-2049
+**DOCUMENT:** TECHNICAL NOTE CR-17
+**CLASSIFICATION:** RESTRICTED
+
+### 1. Image evidence
+
+The image transmission uses least-significant-bit steganography.
+
+The investigation team recorded these implementation characteristics:
+
+- RGB image representation.
+- Blue channel carries the embedded bitstream.
+- Bits are stored using a deterministic affine pixel traversal.
+- The traversal is derived using SHA-256.
+- The packet begins with a four-byte unsigned big-endian length field.
+
+The traversal domain is:
+
+`NX-PLANT-07|IMG-001|BLUE-LSB|2027`
+
+The affine traversal uses two parameters derived from the first eight bytes of the SHA-256 digest:
+
+- First four bytes: initial multiplier candidate.
+- Next four bytes: offset.
+- The multiplier must be relatively prime to the total pixel count.
+
+### 2. Audio evidence
+
+The recovered WAV transmission uses standard dual-tone multi-frequency signalling.
+
+The recording contains authentic transmission bursts and deliberately inserted short-duration decoys.
+
+Investigators should examine:
+
+- Frequency pairs.
+- Burst duration.
+- Signal boundaries.
+- Consistency across the complete transmission.
+
+The authentic transmission consists of ten decimal digits.
+
+### 3. CCTV evidence
+
+The surveillance recording contains multiple QR observations.
+
+Some observations are maintenance references rather than the authentic transmission token.
+
+A value must have repeated-frame support before it is accepted.
+
+### 4. Key derivation
+
+The recovered audio and video values are combined in this order:
+
+`audio_passphrase:video_token`
+
+The resulting UTF-8 bytes are used as the input key material.
+
+The key derivation function is HKDF-SHA256.
+
+- Derived key length: 32 bytes.
+- Salt: recovered from the encrypted image packet.
+- HKDF information string:
+
+`COOKIES-CTF-THE-LAST-PIXEL|EXPERT|V2`
+
+### 5. Authenticated encryption
+
+The encrypted packet uses AES-256-GCM.
+
+The packet structure is:
+
+`16-byte salt | 12-byte nonce | ciphertext and authentication tag`
+
+The additional authenticated data is the UTF-8 encoding of:
+
+`COOKIES-CTF-2027|NX-PLANT-07|IR-2049`
+
+Authentication must succeed before the decrypted record is considered valid.
+
+Do not bypass authentication or attempt to interpret unauthenticated plaintext.
+
+### 6. Final investigation requirement
+
+The three artifacts must be correlated to reconstruct the authenticated transmission.
+
+A successful investigation must establish:
+
+1. Correct image extraction.
+2. Correct audio interpretation.
+3. Authentic video token identification.
+4. Correct key derivation.
+5. Successful AES-GCM authentication.
+
+**END OF TECHNICAL NOTE**

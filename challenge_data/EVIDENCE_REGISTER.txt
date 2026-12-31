@@ -1,9 +1,10 @@
 # COOKIES CTF 2027
 # OFFICIAL EVIDENCE REGISTER
 
-**CASE:** NX-PLANT-07/IR-2049  
-**OPERATION:** NIGHTFALL  
+**CASE:** NX-PLANT-07/IR-2049
+**OPERATION:** NIGHTFALL
 **EVIDENCE STATUS:** RECOVERED — PENDING ANALYSIS
+**CLASSIFICATION:** RESTRICTED
 
 | Evidence ID | Filename | Format | Description |
 |---|---|---|---|
@@ -13,14 +14,32 @@
 
 ## Chain of Custody
 
-All three files were recovered as part of the same investigation. Their original contents must be preserved during analysis.
+All three artifacts were recovered as part of the same investigation.
+
+Original evidence must remain unmodified. Investigators should maintain working copies and record any transformations performed during analysis.
 
 ## Investigator Instructions
 
-- Record any unusual properties, metadata, or concealed data discovered.
-- Compare findings across all three evidence sources.
-- Do not discard apparently irrelevant frames, samples, or image information.
-- Document the tools and methods used during analysis.
-- Treat the evidence as interconnected until the investigation establishes otherwise.
+- Examine file structure, metadata and concealed information.
+- Investigate unusual pixel-level and signal-level properties.
+- Compare repeated observations across the audio and video evidence.
+- Record suspicious values and establish their authenticity.
+- Correlate findings across all three artifacts.
+- Investigate cryptographic parameters and integrity requirements.
+- Do not discard apparently irrelevant frames, samples or image information.
+
+## Evidence Integrity
+
+The original files are supplied for forensic investigation. Preserve their original contents and document any analysis performed.
+
+## Supplemental Technical Documentation
+
+CR-17 — CRYPTOGRAPHIC_PROTOCOL.txt
+
+This technical note contains recovered implementation characteristics
+and cryptographic parameters associated with the intercepted transmission.
+
+It is part of the official investigation material and should be examined
+alongside all three primary evidence artifacts.
 
 **END OF EVIDENCE REGISTER**

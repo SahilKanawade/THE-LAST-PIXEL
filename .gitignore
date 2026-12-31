@@ -33,3 +33,6 @@ Thumbs.db
 
 # Local organizer and evidence-generation scripts
 scripts/
+
+# Private backups - never publish
+backup/
