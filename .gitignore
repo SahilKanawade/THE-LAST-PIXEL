@@ -1,0 +1,35 @@
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# Local databases and database journals
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
+
+# Organizer-only private configuration
+organizer/secret_config.json
+
+# Local distribution archive
+THE_LAST_PIXEL_EVIDENCE.zip
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local organizer and evidence-generation scripts
+scripts/

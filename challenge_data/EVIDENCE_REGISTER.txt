@@ -1,0 +1,26 @@
+# COOKIES CTF 2027
+# OFFICIAL EVIDENCE REGISTER
+
+**CASE:** NX-PLANT-07/IR-2049  
+**OPERATION:** NIGHTFALL  
+**EVIDENCE STATUS:** RECOVERED — PENDING ANALYSIS
+
+| Evidence ID | Filename | Format | Description |
+|---|---|---|---|
+| IMG-001 | IMG_001.png | PNG Image | Recovered image associated with the intercepted transmission. |
+| AUD-002 | AUDIO_002.wav | WAV Audio | Audio recording recovered during the incident investigation. |
+| CCTV-003 | CCTV_003.mp4 | MP4 Video | CCTV recording from the investigated facility. |
+
+## Chain of Custody
+
+All three files were recovered as part of the same investigation. Their original contents must be preserved during analysis.
+
+## Investigator Instructions
+
+- Record any unusual properties, metadata, or concealed data discovered.
+- Compare findings across all three evidence sources.
+- Do not discard apparently irrelevant frames, samples, or image information.
+- Document the tools and methods used during analysis.
+- Treat the evidence as interconnected until the investigation establishes otherwise.
+
+**END OF EVIDENCE REGISTER**

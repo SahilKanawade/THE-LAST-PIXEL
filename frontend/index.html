@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b12">
+    <title>THE LAST PIXEL | Operation NIGHTFALL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="topbar">
+        <a class="brand" href="#">
+            <span class="brand-icon">L<span>P</span></span>
+            <span>COOKIES<span class="brand-sub">CYBER INTELLIGENCE DIVISION</span></span>
+        </a>
+
+        <div class="top-status">
+            <span class="status-dot"></span>
+            OPERATION STATUS: ACTIVE
+        </div>
+
+        <div class="top-right">2027 // CLASSIFIED</div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="eyebrow">
+                <span class="line"></span>
+                CLASSIFIED INVESTIGATION // STG-HD-001
+            </div>
+
+            <h1>THE LAST <span>PIXEL</span></h1>
+
+            <p class="subtitle">
+                OPERATION NIGHTFALL
+            </p>
+
+            <p class="hero-description">
+                Three recovered evidence files. One protected intelligence
+                transmission. Your mission is to reconstruct what was hidden.
+            </p>
+
+            <div class="hero-meta">
+                <div>
+                    <span class="meta-label">CASE REFERENCE</span>
+                    <strong>NX-PLANT-07/IR-2049</strong>
+                </div>
+                <div>
+                    <span class="meta-label">CLASSIFICATION</span>
+                    <strong>RESTRICTED</strong>
+                </div>
+                <div>
+                    <span class="meta-label">DIFFICULTY</span>
+                    <strong class="difficulty">HARD</strong>
+                </div>
+                <div>
+                    <span class="meta-label">MAXIMUM REWARD</span>
+                    <strong>500 PTS</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard">
+            <div class="panel stat-panel">
+                <div class="stat-heading">MISSION STATUS</div>
+                <div class="stat-value" id="missionStatus">INITIALIZING</div>
+                <div class="stat-caption">Participant investigation state</div>
+            </div>
+
+            <div class="panel stat-panel">
+                <div class="stat-heading">AVAILABLE POINTS</div>
+                <div class="stat-value"><span id="points">500</span><small> / 500</small></div>
+                <div class="stat-caption">Maximum challenge score</div>
+            </div>
+
+            <div class="panel stat-panel">
+                <div class="stat-heading">EVIDENCE RECOVERED</div>
+                <div class="stat-value"><span id="evidenceCount">0</span><small> / 3</small></div>
+                <div class="stat-caption">Files available for investigation</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <div class="section-index">01 // INTELLIGENCE BRIEFING</div>
+                    <h2>Mission Overview</h2>
+                </div>
+                <span class="section-tag">OPERATION NIGHTFALL</span>
+            </div>
+
+            <div class="panel briefing">
+                <div class="briefing-symbol">◈</div>
+                <div>
+                    <h3>Transmission Recovery Protocol</h3>
+                    <p id="challengeDescription">
+                        Establishing secure connection to mission control...
+                    </p>
+                    <p class="briefing-note">
+                        All recovered evidence is subject to forensic examination.
+                        Preserve original files and document your findings.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <div class="section-index">02 // DIGITAL FORENSICS</div>
+                    <h2>Evidence Vault</h2>
+                </div>
+                <span class="section-tag" id="vaultStatus">SCANNING VAULT...</span>
+            </div>
+
+            <div class="evidence-grid" id="evidenceGrid">
+                <div class="panel loading-card">Loading recovered evidence...</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <div class="section-index">03 // PARTICIPANT WORKSPACE</div>
+                    <h2>Investigation Console</h2>
+                </div>
+                <span class="section-tag">LOCAL WORKSPACE</span>
+            </div>
+
+            <div class="panel workspace">
+                <div class="workspace-header">
+                    <div>
+                        <span class="terminal-dot"></span>
+                        <span class="terminal-dot"></span>
+                        <span class="terminal-dot"></span>
+                        <span class="terminal-title">INVESTIGATION_LOG.TXT</span>
+                    </div>
+                    <span class="local-label">LOCAL NOTES</span>
+                </div>
+
+                <textarea
+                    id="investigationNotes"
+                    placeholder="Record your investigation observations here..."
+                    spellcheck="false"
+                ></textarea>
+
+                <div class="workspace-footer">
+                    <span>Your notes remain in this browser session.</span>
+                    <button class="secondary-button" id="clearNotes">CLEAR NOTES</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section submission-section">
+            <div class="section-heading">
+                <div>
+                    <div class="section-index">04 // FINAL VERIFICATION</div>
+                    <h2>Recover the Transmission</h2>
+                </div>
+                <span class="section-tag">SECURE SUBMISSION</span>
+            </div>
+
+            <div class="panel submission-panel" id="submissionPanel">
+                <div class="submission-intro">
+                    <div class="submission-icon">⌁</div>
+                    <div>
+                        <h3>Submit Recovered Intelligence</h3>
+                        <p>Enter the recovered flag for server-side verification.</p>
+                    </div>
+                </div>
+
+                <form id="flagForm">
+                    <label for="flagInput">RECOVERED FLAG</label>
+                    <div class="input-row">
+                        <input
+                            type="text"
+                            id="flagInput"
+                            name="flag"
+                            placeholder="COOKIES{...}"
+                            maxlength="200"
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="submit" id="submitButton">
+                            VERIFY FLAG <span>→</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="response-message" id="responseMessage" aria-live="polite"></div>
+
+                <div class="submission-footnote">
+                    Verification is performed securely by the challenge server.
+                </div>
+            </div>
+
+            <div class="panel completion-panel hidden" id="completionPanel">
+                <div class="completion-symbol">✓</div>
+                <div class="section-index">TRANSMISSION AUTHENTICATED</div>
+                <h2>INVESTIGATION COMPLETE</h2>
+                <p>
+                    The protected intelligence transmission has been recovered.
+                    Your challenge submission has been verified.
+                </p>
+                <div class="completion-score">
+                    <span>FINAL SCORE</span>
+                    <strong id="finalScore">500 / 500</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <div class="section-index">05 // OPERATION TELEMETRY</div>
+                    <h2>Challenge Statistics</h2>
+                </div>
+                <span class="section-tag">LIVE SERVER DATA</span>
+            </div>
+
+            <div class="panel telemetry">
+                <div>
+                    <span class="telemetry-label">REGISTERED PARTICIPANTS</span>
+                    <strong id="participantCount">—</strong>
+                </div>
+                <div>
+                    <span class="telemetry-label">SUCCESSFUL RECOVERIES</span>
+                    <strong id="solvedCount">—</strong>
+                </div>
+                <div>
+                    <span class="telemetry-label">SERVER CONNECTION</span>
+                    <strong class="connection-state" id="connectionStatus">CONNECTING</strong>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div>COOKIES CTF 2027 <span>•</span> CYBER INTELLIGENCE DIVISION</div>
+        <div>THE LAST PIXEL // OPERATION NIGHTFALL</div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
